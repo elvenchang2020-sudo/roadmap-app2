@@ -1,0 +1,263 @@
+.home {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100svh;
+  padding: 33px 39px 77px;
+  background: #fff;
+  color: #000;
+  font-family: "Inter", Helvetica, Arial, sans-serif;
+  text-align: left;
+}
+
+.home__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 80px;
+  width: 100%;
+  min-height: calc(100svh - 110px);
+}
+
+.home__top-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.home__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  width: 100%;
+}
+
+.home__greeting {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #000;
+  font: 600 36px/normal "Inter", Helvetica, Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.home__greeting span {
+  display: inline-block;
+  padding-left: 16px;
+  overflow-wrap: anywhere;
+}
+
+.home__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-width: 0;
+}
+
+.home__search {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(40vw, 576px);
+  height: 72px;
+  padding: 4px 20px 4px 32px;
+  border: 1px solid #1d1b20;
+  background: #fff;
+}
+
+.home__search-icon {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border: 3px solid #1e1e1e;
+  border-radius: 50%;
+  position: relative;
+}
+
+.home__search-icon::after {
+  position: absolute;
+  right: -7px;
+  bottom: -5px;
+  width: 9px;
+  height: 3px;
+  background: #1e1e1e;
+  content: "";
+  transform: rotate(45deg);
+  transform-origin: left center;
+}
+
+.home .home__search-input {
+  min-width: 0;
+  width: 100%;
+  height: 62px;
+  padding: 10px 0;
+  border: 0;
+  outline: 0;
+}
+
+.home .home__search-input:focus {
+  border: 0;
+  outline: 0;
+}
+
+.home__search:focus-within {
+  outline: 2px solid #ffcc00;
+  outline-offset: 1px;
+}
+
+.home .home__logout-button {
+  width: auto;
+  padding-inline: 31px;
+  white-space: nowrap;
+}
+
+.home__history {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.home__section-title {
+  margin: 0;
+  color: #000;
+  font: 600 36px/normal "Inter", Helvetica, Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.home__table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.home__table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #000;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.home__table th,
+.home__table td {
+  box-sizing: border-box;
+  padding: 15px 20px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.home__table th {
+  height: 64px;
+  background: #d9d9d9;
+}
+
+.home__table th:nth-child(1) {
+  width: 25%;
+}
+
+.home__table th:nth-child(2) {
+  width: 15%;
+}
+
+.home__table th:nth-child(3) {
+  width: 22%;
+}
+
+.home__table th:nth-child(4) {
+  width: 18%;
+}
+
+.home__table th:nth-child(5) {
+  width: 20%;
+}
+
+.home__table td {
+  height: 64px;
+}
+
+.home__table .home__empty {
+  color: #727272;
+  text-align: center;
+}
+
+.home__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  width: 100%;
+}
+
+.home__summary {
+  margin: 0;
+  color: #000;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.home .home__add-button {
+  width: auto;
+  padding-inline: 24px;
+  white-space: nowrap;
+}
+
+.home__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .home {
+    padding: 24px 20px;
+  }
+
+  .home__content {
+    min-height: calc(100svh - 48px);
+  }
+
+  .home__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .home__header-actions,
+  .home__search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .home__greeting,
+  .home__section-title {
+    font-size: 30px;
+  }
+
+  .home__header-actions,
+  .home__footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .home__search {
+    padding-left: 20px;
+  }
+
+  .home .home__logout-button,
+  .home .home__add-button {
+    width: 100%;
+  }
+}

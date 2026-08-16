@@ -1,0 +1,24 @@
+<div data-layer="Login" className="Login" style={{width: 1440, height: 1024, position: 'relative', background: 'white', overflow: 'hidden'}}>
+  <div data-layer="MainContent" className="Maincontent" style={{width: 560, left: 387, top: 309, position: 'absolute', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'flex-end', gap: 16, display: 'inline-flex'}}>
+    <div data-layer="PageTitle" className="Pagetitle" style={{alignSelf: 'stretch', color: 'black', fontSize: 36, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Welcome to Anime Logs</div>
+    <div data-layer="Form/Login" className="FormLogin" style={{alignSelf: 'stretch', paddingLeft: 32, paddingRight: 32, paddingTop: 16, paddingBottom: 16, flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 16, display: 'flex'}}>
+      <div data-layer="Field/AccountID" className="FieldAccountid" style={{alignSelf: 'stretch', height: 64, justifyContent: 'flex-start', alignItems: 'center', gap: 16, display: 'inline-flex'}}>
+        <div data-layer="Lable/AccountID" className="LableAccountid" style={{width: 144, color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Account ID:</div>
+        <div data-layer="Input/AccountID" data-state="Focus" className="InputAccountid" style={{width: 360, height: 64, padding: 10, border: '1px var(--Schemes-On-Surface, #1D1B20) solid'}} />
+      </div>
+      <div data-layer="Field/Password" className="FieldPassword" style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 16, display: 'inline-flex'}}>
+        <div data-layer="Label/Password" className="LabelPassword" style={{width: 144, color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Password:</div>
+        <div data-layer="Input/Password" data-state="Focus" className="InputPassword" style={{width: 360, height: 64, padding: 10, border: '1px var(--Schemes-On-Surface, #1D1B20) solid'}} />
+      </div>
+    </div>
+    <div data-layer="Navigation/ForgetPassword" className="NavigationForgetpassword" style={{alignSelf: 'stretch', paddingLeft: 16, paddingRight: 16, paddingTop: 8, paddingBottom: 8, justifyContent: 'center', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
+      <div data-layer="Navigation/ForgotPassword" className="NavigationForgotpassword" style={{flex: '1 1 0', textAlign: 'right', color: 'black', fontSize: 16, fontFamily: 'Inter', fontWeight: '600', textDecoration: 'underline', wordWrap: 'break-word'}}>Forgot your password?</div>
+    </div>
+    <div data-layer="Button/Login" data-state="Default" className="ButtonLogin" style={{width: 160, height: 64, padding: 8, background: 'var(--Accents-Yellow, #FFCC00)', justifyContent: 'center', alignItems: 'center', gap: 16, display: 'inline-flex'}}>
+      <div data-layer="Label" className="Label" style={{color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Log in</div>
+    </div>
+  </div>
+  <div data-layer="Button/Signup" data-state="Default" className="ButtonSignup" style={{width: 160, height: 64, padding: 8, left: 1232, top: 32, position: 'absolute', background: 'var(--Accents-Yellow, #FFCC00)', justifyContent: 'center', alignItems: 'center', gap: 16, display: 'inline-flex'}}>
+    <div data-layer="Label" className="Label" style={{color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Sign up</div>
+  </div>
+</div>

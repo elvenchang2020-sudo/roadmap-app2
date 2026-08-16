@@ -1,0 +1,145 @@
+.add-viewing-history {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100svh;
+  padding: 55px 46px;
+  background: #fff;
+  color: #000;
+  font-family: "Inter", Helvetica, Arial, sans-serif;
+  text-align: left;
+}
+
+.add-viewing-history__content {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 32px;
+  width: 100%;
+  padding: 32px;
+}
+
+.add-viewing-history__body {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+.add-viewing-history__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 44px;
+}
+
+.add-viewing-history__title {
+  margin: 0;
+  color: #000;
+  font: 600 36px/normal "Inter", Helvetica, Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.add-viewing-history__home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #727272;
+  font: 600 24px/normal inherit;
+  cursor: pointer;
+}
+
+.add-viewing-history__home-link:focus-visible {
+  outline: 2px solid #ffcc00;
+  outline-offset: 4px;
+}
+
+.add-viewing-history__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(100%, 449px);
+}
+
+.add-viewing-history__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.add-viewing-history__field label {
+  color: #000;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.add-viewing-history .add-viewing-history__input {
+  width: 100%;
+}
+
+.add-viewing-history .add-viewing-history__input--note {
+  height: 176px;
+}
+
+.add-viewing-history__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.add-viewing-history__message {
+  min-height: 23px;
+  color: #000;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.add-viewing-history__actions {
+  display: flex;
+  gap: 16px;
+}
+
+.add-viewing-history .add-viewing-history__button {
+  width: 176px;
+}
+
+@media (max-width: 700px) {
+  .add-viewing-history {
+    padding: 24px 20px;
+  }
+
+  .add-viewing-history__content {
+    padding: 0;
+  }
+
+  .add-viewing-history__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .add-viewing-history__title {
+    font-size: 30px;
+  }
+
+  .add-viewing-history__home-link,
+  .add-viewing-history__field label {
+    font-size: 20px;
+  }
+
+  .add-viewing-history__footer,
+  .add-viewing-history__actions {
+    width: 100%;
+  }
+
+  .add-viewing-history__button {
+    flex: 1;
+    min-width: 0;
+  }
+}

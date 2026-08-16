@@ -1,0 +1,100 @@
+.login {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: 32px 48px;
+  position: relative;
+  width: 100%;
+  background: #fff;
+  color: #000;
+  font-family: "Inter", Helvetica, Arial, sans-serif;
+}
+
+.login__signup {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.login__content {
+  width: min(100%, 560px);
+  margin: clamp(150px, 24vh, 245px) auto 0;
+}
+
+.login__title {
+  margin: 0 0 16px;
+  color: #000;
+  font-family: inherit;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: normal;
+  text-align: left;
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.login__field {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 144px minmax(0, 360px);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding-inline: 32px;
+}
+
+.login__field-label {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: normal;
+  text-align: left;
+}
+
+.login .login__input {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.login__forgot-password {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 16px;
+  color: #000;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: normal;
+  text-align: right;
+  text-decoration: underline;
+}
+
+.login .login__button {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 640px) {
+  .login {
+    padding: 24px 20px;
+  }
+
+  .login__content {
+    margin-top: clamp(72px, 16vh, 140px);
+  }
+
+  .login__title {
+    font-size: 30px;
+  }
+
+  .login__field {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-inline: 0;
+  }
+
+  .login__field-label {
+    font-size: 20px;
+  }
+}

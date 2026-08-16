@@ -1,0 +1,48 @@
+<div data-layer="Add Viewing History" className="AddViewingHistory" style={{width: 1440, height: 1024, position: 'relative', background: 'white', overflow: 'hidden'}}>
+  <div data-layer="MainContent" className="Maincontent" style={{width: 1368.67, padding: 32, left: 46, top: 55, position: 'absolute', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-end', gap: 32, display: 'inline-flex'}}>
+    <div data-layer="Body" className="Body" style={{alignSelf: 'stretch', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 32, display: 'flex'}}>
+      <div data-layer="Header" className="Header" style={{alignSelf: 'stretch', height: 44, justifyContent: 'space-between', alignItems: 'center', display: 'inline-flex'}}>
+        <div data-layer="PageTitle" className="Pagetitle" style={{color: 'black', fontSize: 36, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Add Viewing History</div>
+        <div data-layer="Button/Invisible" data-state="Default" className="ButtonInvisible" style={{width: 235.67, justifyContent: 'flex-start', alignItems: 'center', gap: 12, display: 'flex'}}>
+          <div data-layer="Icon" className="Icon" style={{width: 18.67, height: 18.67, outline: '3px var(--Icon-Default-Secondary, #757575) solid', outlineOffset: '-1.50px'}} />
+          <div data-layer="Label" className="Label" style={{color: 'var(--Labels---Vibrant---Controls-Secondary, #727272)', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Go back to Home</div>
+        </div>
+      </div>
+      <div data-layer="Form/ViewingHistory" className="FormViewinghistory" style={{width: 449, flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start', gap: 16, display: 'flex'}}>
+        <div data-layer="Field/AnimeTitle" className="FieldAnimetitle" style={{alignSelf: 'stretch', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 8, display: 'flex'}}>
+          <div data-layer="Anime Title" className="AnimeTitle" style={{alignSelf: 'stretch', color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Anime Title</div>
+          <div data-layer="Input/AnimeTtile" data-state="Default" className="InputAnimettile" style={{width: 440, height: 64, padding: 10, overflow: 'hidden', outline: '1px var(--Schemes-On-Surface, #1D1B20) solid', outlineOffset: '-1px', justifyContent: 'flex-start', alignItems: 'center', gap: 8, display: 'inline-flex'}}>
+            <div data-layer="Label" className="Label" style={{width: 144, justifyContent: 'flex-end', display: 'flex', flexDirection: 'column', color: 'var(--Grays-Gray, #8E8E93)', fontSize: 24, fontFamily: 'Inter', fontStyle: 'italic', fontWeight: '300', wordWrap: 'break-word'}}>enter here...</div>
+          </div>
+        </div>
+        <div data-layer="Field/Episode" className="FieldEpisode" style={{alignSelf: 'stretch', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 8, display: 'flex'}}>
+          <div data-layer="Episode" className="Episode" style={{alignSelf: 'stretch', color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Episode</div>
+          <div data-layer="Input/Episode" data-state="Focus" className="InputEpisode" style={{width: 440, height: 64, padding: 10, border: '1px var(--Schemes-On-Surface, #1D1B20) solid'}} />
+        </div>
+        <div data-layer="Field/WatchedDate" className="FieldWatcheddate" style={{alignSelf: 'stretch', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 8, display: 'flex'}}>
+          <div data-layer="Watched Date" className="WatchedDate" style={{color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Watched Date</div>
+          <div data-layer="Input/WatchedDate" data-state="Focus" className="InputWatcheddate" style={{width: 440, height: 64, padding: 10, border: '1px var(--Schemes-On-Surface, #1D1B20) solid'}} />
+        </div>
+        <div data-layer="Field/Duration" className="FieldDuration" style={{alignSelf: 'stretch', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 8, display: 'flex'}}>
+          <div data-layer="Duration" className="Duration" style={{alignSelf: 'stretch', color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Duration</div>
+          <div data-layer="Input/Duration" data-state="Focus" className="InputDuration" style={{width: 440, height: 64, padding: 10, border: '1px var(--Schemes-On-Surface, #1D1B20) solid'}} />
+        </div>
+        <div data-layer="Field/Note" className="FieldNote" style={{alignSelf: 'stretch', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 8, display: 'flex'}}>
+          <div data-layer="Note" className="Note" style={{alignSelf: 'stretch', color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Note</div>
+          <div data-layer="Input/Note" data-state="Focus" className="InputNote" style={{width: 440, height: 176, padding: 10, border: '1px var(--Schemes-On-Surface, #1D1B20) solid'}} />
+        </div>
+      </div>
+    </div>
+    <div data-layer="Footer" className="Footer" style={{flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-end', gap: 16, display: 'flex'}}>
+      <div data-layer="Viewing history saved successfully." className="ViewingHistorySavedSuccessfully" style={{color: 'black', fontSize: 16, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Viewing history saved successfully.</div>
+      <div data-layer="Actions" className="Actions" style={{justifyContent: 'flex-end', alignItems: 'center', gap: 16, display: 'inline-flex'}}>
+        <div data-layer="Button/Cancel" data-state="Default" className="ButtonCancel" style={{width: 176, height: 64, paddingLeft: 8, paddingRight: 8, paddingTop: 16, paddingBottom: 16, background: 'var(--Fills---Vibrant-Secondary, #E0E0E0)', justifyContent: 'center', alignItems: 'center', gap: 8, display: 'flex'}}>
+          <div data-layer="Label" className="Label" style={{color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Cancel</div>
+        </div>
+        <div data-layer="Button/Save" data-state="Default" className="ButtonSave" style={{width: 176, height: 64, padding: 8, background: 'var(--Accents-Yellow, #FFCC00)', justifyContent: 'center', alignItems: 'center', gap: 16, display: 'flex'}}>
+          <div data-layer="Label" className="Label" style={{color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Save</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

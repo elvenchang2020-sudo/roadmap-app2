@@ -1,0 +1,44 @@
+<div data-layer="Home" className="Home" style={{width: 1440, height: 1024, position: 'relative', background: 'white', overflow: 'hidden'}}>
+  <div data-layer="Maincontent" className="Maincontent" style={{width: 1374, height: 914, left: 39, top: 33, position: 'absolute', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 290, display: 'inline-flex'}}>
+    <div data-layer="TopContent" className="Topcontent" style={{flex: '1 1 0', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center', gap: 24, display: 'flex'}}>
+      <div data-layer="Header" className="Header" style={{width: 1360, justifyContent: 'space-between', alignItems: 'center', display: 'inline-flex'}}>
+        <div data-layer="Greeting" className="Greeting" style={{color: 'black', fontSize: 36, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Hello,<br/>   user_name</div>
+        <div data-layer="Header/Actions" className="HeaderActions" style={{justifyContent: 'flex-start', alignItems: 'center', gap: 32, display: 'flex'}}>
+          <div data-layer="Search" data-state="Default" className="Search" style={{width: 576, height: 72, paddingTop: 16, paddingBottom: 16, paddingLeft: 32, paddingRight: 349, outline: '1px var(--Schemes-On-Surface, #1D1B20) solid', outlineOffset: '-1px', justifyContent: 'flex-start', alignItems: 'center', gap: 16, display: 'flex'}}>
+            <div data-layer="Icon" className="Icon" style={{width: 30, height: 30, outline: '3.50px var(--Icon-Default-Default, #1E1E1E) solid', outlineOffset: '-1.75px'}} />
+            <div data-layer="search..." className="Search" style={{color: 'var(--Grays-Gray, #8E8E93)', fontSize: 24, fontFamily: 'Inter', fontStyle: 'italic', fontWeight: '300', wordWrap: 'break-word'}}>search...</div>
+          </div>
+          <div data-layer="Button/Logout" data-state="Default" className="ButtonLogout" style={{height: 64, paddingLeft: 31, paddingRight: 31, paddingTop: 17, paddingBottom: 17, background: 'var(--Fills---Vibrant-Secondary, #E0E0E0)', justifyContent: 'center', alignItems: 'center', gap: 8, display: 'flex'}}>
+            <div data-layer="Label" className="Label" style={{color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Log out</div>
+          </div>
+        </div>
+      </div>
+      <div data-layer="HistorySection" className="Historysection" style={{width: 1363, flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 15, display: 'flex'}}>
+        <div data-layer="SectionTitile" className="Sectiontitile" style={{alignSelf: 'stretch', color: 'black', fontSize: 36, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Viewing history</div>
+        <div data-layer="HistoryTable" className="Historytable" style={{width: 1322, flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center', gap: 15, display: 'flex'}}>
+          <div data-layer="HearderRow" className="Hearderrow" style={{alignSelf: 'stretch', position: 'relative', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 10, display: 'flex'}}>
+            <div data-layer="Rectangle 1" className="Rectangle1" style={{alignSelf: 'stretch', height: 64, background: '#D9D9D9'}} />
+            <div data-layer="Anime Title" className="AnimeTitle" style={{left: 20, top: 15, position: 'absolute', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Anime Title</div>
+            <div data-layer="Episode" className="Episode" style={{left: 257, top: 15, position: 'absolute', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Episode</div>
+            <div data-layer="Watched Date" className="WatchedDate" style={{left: 496, top: 15, position: 'absolute', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Watched Date</div>
+            <div data-layer="Duration" className="Duration" style={{left: 792, top: 15, position: 'absolute', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Duration</div>
+            <div data-layer="Actions" className="Actions" style={{left: 1141, top: 15, position: 'absolute', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Actions</div>
+          </div>
+          <div data-layer="DataRow" className="Datarow" style={{justifyContent: 'flex-start', alignItems: 'center', gap: 168, display: 'inline-flex'}}>
+            <div data-layer="Example Anime" className="ExampleAnime" style={{justifyContent: 'center', display: 'flex', flexDirection: 'column', color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Example Anime</div>
+            <div data-layer="1" style={{justifyContent: 'center', display: 'flex', flexDirection: 'column', color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>1</div>
+            <div data-layer="2026-08-13" className="0813" style={{justifyContent: 'center', display: 'flex', flexDirection: 'column', color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>2026-08-13</div>
+            <div data-layer="24 mins" className="Mins" style={{justifyContent: 'center', display: 'flex', flexDirection: 'column', color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>24 mins</div>
+            <div data-layer="Edit / Delete" className="EditDelete" style={{justifyContent: 'center', display: 'flex', flexDirection: 'column', color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Edit / Delete</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-layer="Footer" className="Footer" style={{alignSelf: 'stretch', justifyContent: 'space-between', alignItems: 'flex-end', display: 'inline-flex'}}>
+      <div data-layer="Summary/WeeklyDuration" className="SummaryWeeklyduration" style={{color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>This week: 24 mins </div>
+      <div data-layer="Button/AddViewingHistory" data-state="Default" className="ButtonAddviewinghistory" style={{height: 64, paddingLeft: 24, paddingRight: 24, paddingTop: 8, paddingBottom: 8, background: 'var(--Accents-Yellow, #FFCC00)', justifyContent: 'center', alignItems: 'center', gap: 16, display: 'flex'}}>
+        <div data-layer="Label" className="Label" style={{color: 'black', fontSize: 24, fontFamily: 'Inter', fontWeight: '600', wordWrap: 'break-word'}}>Add viewing history</div>
+      </div>
+    </div>
+  </div>
+</div>
