@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15 # 连接至PostgreSQL的镜像
+    environment:
+      POSTGRES_DB: avl_db # 定义数据库的名称
+      POSTGRES_USER: avl_admin # 定义数据库用户名
+      POSTGRES_PASSWORD: admin123123 # 设置数据库密码
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # 定义永久储存数据的路径，该路径并不在当前的项目目录中
+      # 而是由docker保存在 WSL2的Docker数据虚拟磁盘中，属于WSL2系统的根目录，一般不需要手动修改
+
+volumes:
+  postgres_data:
+# 全局数据卷声明， 告诉Docker在宿主机中注册并创建一个名为postgres_data的独立数据卷

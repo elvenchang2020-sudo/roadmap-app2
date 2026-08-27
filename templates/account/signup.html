@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign up | Anime Viewing Log</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; background: #fff; color: #000; font-family: Inter, Arial, sans-serif; }
+      .signup { width: min(100% - 32px, 760px); }
+      .signup__title { margin: 0 0 24px; font-size: 36px; font-weight: 600; }
+      .signup__form { display: flex; flex-direction: column; gap: 16px; }
+      .signup__field { display: grid; grid-template-columns: 224px minmax(0, 440px); align-items: center; gap: 8px 24px; }
+      .signup__label { text-align: right; font-size: 24px; font-weight: 600; }
+      .signup__input { width: 100%; height: 64px; padding: 10px; border: 1px solid #1d1b20; border-radius: 0; font: inherit; font-size: 24px; }
+      .signup__input::placeholder { color: #8e8e93; font-style: italic; font-weight: 300; }
+      .signup__help, .signup__errors { grid-column: 2; margin: 0; }
+      .signup__help { color: #555; font-size: 14px; }
+      .signup__help ul, .signup__errors ul { margin: 0; padding-left: 20px; }
+      .signup__errors { color: #b00020; }
+      .signup__actions { display: flex; align-items: center; justify-content: flex-end; gap: 24px; margin-top: 8px; }
+      .signup__link { color: #000; font-size: 18px; }
+      .signup__button { width: 160px; height: 64px; border: 0; background: #ffcc00; color: #000; cursor: pointer; font: inherit; font-size: 24px; font-weight: 600; }
+      .signup__button:hover, .signup__button:focus-visible { background: #e6b800; }
+      @media (max-width: 700px) {
+        .signup__field { grid-template-columns: 1fr; }
+        .signup__label { text-align: left; }
+        .signup__help, .signup__errors { grid-column: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="signup">
+      <h1 class="signup__title">Create a new account</h1>
+      <form class="signup__form" method="post" action="{% url 'account:signup' %}">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="signup__errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+
+        {% for field in form %}
+          <div class="signup__field">
+            <label class="signup__label" for="{{ field.id_for_label }}">
+              {% if field.name == 'username' %}Account ID:{% elif field.name == 'password1' %}Password:{% else %}Confirm Password:{% endif %}
+            </label>
+            <input class="signup__input"
+              type="{% if 'password' in field.name %}password{% else %}text{% endif %}"
+              name="{{ field.html_name }}" id="{{ field.id_for_label }}"
+              {% if field.value %}value="{{ field.value }}"{% endif %}
+              placeholder="enter here..."
+              autocomplete="{% if field.name == 'username' %}username{% else %}new-password{% endif %}"
+              required {% if field.name == 'username' %}autofocus{% endif %} />
+            {% if field.errors %}<div class="signup__errors" role="alert">{{ field.errors }}</div>{% endif %}
+            {% if field.help_text %}<div class="signup__help">{{ field.help_text|safe }}</div>{% endif %}
+          </div>
+        {% endfor %}
+
+        <div class="signup__actions">
+          <a class="signup__link" href="{% url 'account:login' %}">Already have an account?</a>
+          <button class="signup__button" type="submit">Sign up</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ anime.title }}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #f4f4f4;
+            font-family: Arial, sans-serif;
+            color: #111111;
+        }
+
+        .detail-container {
+            width: min(1100px, calc(100% - 40px));
+            min-height: 680px;
+            margin: 40px auto;
+            padding: 60px;
+            background-color: #ffffff;
+        }
+
+        .detail-content {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 70px;
+        }
+
+        .anime-title {
+            margin: 0;
+            font-size: 42px;
+            text-decoration: underline;
+            text-decoration-color: #178dd0;
+        }
+
+        .anime-meta {
+            margin-top: 0;
+            font-weight: bold;
+        }
+
+        .section-title {
+            margin-top: 40px;
+            font-size: 25px;
+        }
+
+        .synopsis {
+            max-width: 580px;
+            line-height: 1.6;
+        }
+
+        .status-section {
+            margin-top: 150px;
+        }
+
+        .poster-image {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+            background-color: #dddddd;
+        }
+
+        .button-area {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 60px;
+        }
+
+        .button {
+            display: inline-block;
+            min-width: 190px;
+            padding: 16px 24px;
+            color: #111111;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-button {
+            background-color: #dddddd;
+        }
+
+        .history-button {
+            background-color: #ffc400;
+        }
+
+        @media (max-width: 800px) {
+            .detail-container {
+                padding: 30px;
+            }
+
+            .detail-content {
+                grid-template-columns: 1fr;
+            }
+
+            .status-section {
+                margin-top: 50px;
+            }
+
+            .button-area {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="detail-container">
+        <div class="detail-content">
+            <section>
+                <h1 class="anime-title">{{ anime.title }}</h1>
+
+                <p class="anime-meta">
+                    Season {{ anime.season }},
+                    {{ anime.episodes.count }} Episodes
+                </p>
+
+                <h2 class="section-title">Description:</h2>
+
+                <p class="synopsis">
+                    {{ anime.synopsis }}
+                </p>
+
+                <div class="status-section">
+                    <h2 class="section-title">Status</h2>
+
+                    <p>
+                        {{ anime.get_status_display }}
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                {% if anime.poster_url %}
+                    <img
+                        class="poster-image"
+                        src="{{ anime.poster_url }}"
+                        alt="{{ anime.title }} poster"
+                    >
+                {% else %}
+                    <div class="poster-image"></div>
+                {% endif %}
+            </section>
+        </div>
+
+        <div class="button-area">
+            <a class="button back-button" href="{% if request.user.is_authenticated %}{% url 'anime_log:user_home' user_id=request.user.id %}{% else %}{% url 'anime_log:home' %}{% endif %}">
+                Go back to home
+            </a>
+
+            <a
+                class="button history-button"
+                href="{% url 'anime_log:add_viewing_history' id=anime.id %}"
+            >
+                Add to my viewing history
+            </a>
+            {% if messages %}
+                {% for message in messages %}
+                    <p role="status" class="notification">
+                        {{ message }}
+                    </p>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>

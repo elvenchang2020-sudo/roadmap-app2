@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add viewing history | {{ anime.title }}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 28px 20px; background: #f4f4f4; color: #111; font-family: Arial, sans-serif; }
+        .page { width: min(1100px, 100%); margin: 0 auto; padding: 34px; background: #fff; }
+        .back-link { color: #111; font-weight: bold; text-decoration: none; }
+        h1 { margin: 18px 0 30px; padding-bottom: 18px; border-bottom: 3px solid #111; font-size: 34px; }
+        .layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; }
+        .anime-title { margin: 0 0 8px; font-size: 28px; overflow-wrap: anywhere; }
+        .season { margin: 0 0 20px; font-weight: bold; }
+        .poster { display: block; width: 100%; height: 390px; object-fit: cover; background: #ddd; }
+        .poster-placeholder { display: flex; align-items: center; justify-content: center; color: #555; font-size: 24px; font-weight: bold; }
+        .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 16px; }
+        .select-all-label, .episode-label { display: flex; align-items: center; gap: 12px; font-weight: bold; cursor: pointer; }
+        input[type="checkbox"] { width: 20px; height: 20px; accent-color: #ffc400; }
+        .today-button, .button { min-height: 44px; padding: 11px 20px; border: 0; color: #111; font: inherit; font-weight: bold; cursor: pointer; }
+        .today-button, .cancel-button { background: #ddd; }
+        .episode-list { max-height: 430px; overflow-y: auto; border-top: 2px solid #777; border-bottom: 2px solid #777; }
+        .episode-row { display: grid; grid-template-columns: minmax(170px, 1fr) 90px 160px; align-items: center; gap: 16px; min-height: 68px; padding: 10px 12px; border-bottom: 1px solid #ddd; }
+        .episode-row:last-child { border-bottom: 0; }
+        .duration { text-align: right; white-space: nowrap; }
+        .date-wrap input { width: 100%; min-height: 40px; padding: 7px; border: 1px solid #777; font: inherit; }
+        .date-wrap input:disabled { background: #eee; color: #777; }
+        .field-error { display: block; margin-top: 4px; color: #a40000; font-size: 13px; }
+        .form-errors { margin: 0 0 16px; padding: 14px 18px; border: 1px solid #b30000; background: #fff0f0; color: #8a0000; }
+        .form-errors ul { margin: 0; padding-left: 20px; }
+        .empty-message { padding: 36px 16px; text-align: center; }
+        .summary { margin: 16px 0 0; font-weight: bold; }
+        .actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 30px; }
+        .button { display: inline-flex; align-items: center; justify-content: center; min-width: 150px; text-decoration: none; }
+        .save-button { background: #ffc400; }
+        .save-button:disabled { cursor: not-allowed; opacity: .55; }
+        @media (max-width: 760px) {
+            body { padding: 14px 10px; }
+            .page { padding: 22px 16px; }
+            h1 { font-size: 28px; }
+            .layout { grid-template-columns: 1fr; gap: 30px; }
+            .poster { max-width: 280px; height: 360px; }
+            .episode-row { grid-template-columns: minmax(130px, 1fr) 75px; }
+            .date-wrap { grid-column: 1 / -1; padding-left: 32px; }
+            .toolbar { align-items: flex-start; flex-direction: column; }
+            .actions { flex-direction: column-reverse; }
+            .button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<main class="page">
+    <a id="back-link" class="back-link" href="{% url 'anime_log:anime_detail' id=anime.id %}">&lt; Back to anime details</a>
+    <h1>Choose episodes you have watched</h1>
+
+    <form id="viewing-history-form" method="post" novalidate>
+        {% csrf_token %}
+        <div class="layout">
+            <section aria-label="Anime information">
+                <h2 class="anime-title">{{ anime.title }}</h2>
+                <p class="season">Season {{ anime.season }}</p>
+                {% if anime.poster_url %}
+                    <img class="poster" src="{{ anime.poster_url }}" alt="{{ anime.title }} poster">
+                {% else %}
+                    <div class="poster poster-placeholder" role="img" aria-label="Poster unavailable">Poster</div>
+                {% endif %}
+            </section>
+
+            <section aria-label="Episodes">
+                {% if form.errors %}
+                    <div class="form-errors" role="alert">
+                        {{ form.episode_ids.errors }}
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {% if episode_rows %}
+                    <div class="toolbar">
+                        <label class="select-all-label" for="select-all">
+                            <input id="select-all" type="checkbox"> Select all
+                        </label>
+                        <button id="set-today" class="today-button" type="button">Set selected dates to today</button>
+                    </div>
+                    <div class="episode-list">
+                        {% for row in episode_rows %}
+                            <div class="episode-row">
+                                <label class="episode-label" for="episode-{{ row.episode.id }}">
+                                    <input class="episode-checkbox" id="episode-{{ row.episode.id }}" type="checkbox" name="episode_ids" value="{{ row.episode.id }}"{% if row.selected %} checked{% endif %}>
+                                    Episode {{ row.episode.number }}
+                                </label>
+                                <span class="duration">{{ row.episode.duration }} min</span>
+                                <div class="date-wrap">
+                                    <input class="watched-date" type="date" name="watched_date_{{ row.episode.id }}" value="{{ row.watched_date }}" aria-label="Episode {{ row.episode.number }} watched date"{% if not row.selected %} disabled{% endif %}{% if row.date_error %} aria-invalid="true" aria-describedby="date-error-{{ row.episode.id }}"{% endif %}>
+                                    {% if row.date_error %}<span class="field-error" id="date-error-{{ row.episode.id }}">{{ row.date_error }}</span>{% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <p id="selection-count" class="summary" aria-live="polite">0 episodes selected</p>
+                {% else %}
+                    <p class="empty-message">No episodes are available for this anime.</p>
+                {% endif %}
+            </section>
+        </div>
+
+        <div class="actions">
+            <a id="cancel-link" class="button cancel-button" href="{% url 'anime_log:anime_detail' id=anime.id %}">Cancel</a>
+            <button id="save-button" class="button save-button" type="submit"{% if not episode_rows %} disabled{% endif %}>Add to history</button>
+        </div>
+    </form>
+</main>
+
+{{ today|json_script:"app-today" }}
+<script>
+(() => {
+    const form = document.getElementById("viewing-history-form");
+    const checkboxes = [...document.querySelectorAll(".episode-checkbox")];
+    const selectAll = document.getElementById("select-all");
+    const setToday = document.getElementById("set-today");
+    const saveButton = document.getElementById("save-button");
+    const count = document.getElementById("selection-count");
+    const today = JSON.parse(document.getElementById("app-today").textContent);
+
+    function updateState() {
+        const selected = checkboxes.filter((checkbox) => checkbox.checked);
+        checkboxes.forEach((checkbox) => {
+            const date = checkbox.closest(".episode-row").querySelector(".watched-date");
+            date.disabled = !checkbox.checked;
+        });
+        if (selectAll) {
+            selectAll.checked = checkboxes.length > 0 && selected.length === checkboxes.length;
+            selectAll.indeterminate = selected.length > 0 && selected.length < checkboxes.length;
+        }
+        if (count) count.textContent = `${selected.length} episode${selected.length === 1 ? "" : "s"} selected`;
+        if (saveButton) saveButton.disabled = selected.length === 0;
+    }
+
+    checkboxes.forEach((checkbox) => checkbox.addEventListener("change", updateState));
+    if (selectAll) selectAll.addEventListener("change", () => {
+        checkboxes.forEach((checkbox) => { checkbox.checked = selectAll.checked; });
+        updateState();
+    });
+    if (setToday) setToday.addEventListener("click", () => {
+        checkboxes.filter((checkbox) => checkbox.checked).forEach((checkbox) => {
+            checkbox.closest(".episode-row").querySelector(".watched-date").value = today;
+        });
+    });
+    form.addEventListener("submit", () => { saveButton.disabled = true; });
+    updateState();
+})();
+</script>
+</body>
+</html>

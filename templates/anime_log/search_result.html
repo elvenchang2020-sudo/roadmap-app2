@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Search Results | Anime Viewing Log</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 28px 20px;
+            background-color: #f4f4f4;
+            color: #111;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+        }
+
+        .search-container {
+            width: min(1100px, 100%);
+            min-height: 680px;
+            margin: 0 auto;
+            padding: 28px;
+            background-color: #fff;
+        }
+
+        /* 上部：戻るボタン・見出し・検索欄 */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            padding-bottom: 18px;
+            border-bottom: 3px solid #111;
+        }
+
+        .header-text {
+            padding-top: 16px;
+        }
+
+        .back-link {
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: #111;
+            font: inherit;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .page-title {
+            margin: 10px 0 0;
+            font-size: 34px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 380px;
+            max-width: 100%;
+            min-height: 48px;
+            padding: 0 16px;
+            border: 1px solid #666;
+        }
+
+        .search-box:focus-within {
+            outline: 2px solid #178dd0;
+            outline-offset: 2px;
+        }
+
+        .search-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+        }
+
+        .search-input {
+            width: 100%;
+            min-width: 0;
+            padding: 12px 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            font: inherit;
+        }
+
+        .search-input::placeholder {
+            color: #777;
+            font-style: italic;
+        }
+
+        /* 検索結果一覧 */
+        .results-list {
+            display: flex;
+            flex-direction: column;
+            gap: 44px;
+            padding: 30px 24px;
+        }
+
+        .search-message {
+            margin: 0;
+            padding: 18px 20px;
+            background-color: #f3f3f3;
+            line-height: 1.5;
+        }
+
+        .search-message.no-results {
+            border: 1px solid #e2a7a7;
+            background-color: #fbeaea;
+        }
+
+        .anime-card {
+            display: grid;
+            grid-template-columns: 105px minmax(0, 1fr);
+            gap: 26px;
+        }
+
+        .poster-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 105px;
+            height: 126px;
+            background-color: #d9d9d9;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* 後で実際のポスター画像に使用 */
+        .poster-image {
+            display: block;
+            width: 105px;
+            height: 126px;
+            object-fit: cover;
+        }
+
+        .anime-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding-top: 12px;
+        }
+
+        .anime-title {
+            margin: 0 0 6px;
+            font-size: 26px;
+            overflow-wrap: anywhere;
+        }
+
+        .anime-meta {
+            margin: 0 0 8px;
+            font-weight: bold;
+        }
+
+        .anime-description {
+            margin: 0;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-link {
+            align-self: flex-end;
+            margin-top: auto;
+            padding-top: 8px;
+            color: #111;
+            font-size: 21px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .detail-link:hover {
+            text-decoration: underline;
+        }
+
+        .detail-link:focus-visible {
+            outline: 2px solid #178dd0;
+            outline-offset: 4px;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        /* スマートフォン向け */
+        @media (max-width: 700px) {
+            body {
+                padding: 16px 12px;
+            }
+
+            .search-container {
+                padding: 20px 16px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .header-text {
+                padding-top: 0;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .results-list {
+                padding: 24px 0;
+                gap: 32px;
+            }
+
+            .anime-card {
+                grid-template-columns: 80px minmax(0, 1fr);
+                gap: 16px;
+            }
+
+            .poster-placeholder,
+            .poster-image {
+                width: 80px;
+                height: 110px;
+                font-size: 20px;
+            }
+
+            .anime-info {
+                padding-top: 0;
+            }
+
+            .anime-title {
+                font-size: 22px;
+            }
+
+            .detail-link {
+                font-size: 17px;
+                padding-top: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="search-container">
+
+        <header class="page-header">
+            <div class="header-text">
+                <a class="back-link" href="{% if request.user.is_authenticated %}{% url 'anime_log:user_home' user_id=request.user.id %}{% else %}{% url 'anime_log:home' %}{% endif %}">
+                    &lt; Go back to home
+                </a>
+
+                <h1 class="page-title">Search Results</h1>
+            </div>
+
+            <form
+                class="search-box"
+                method="get"
+                action="{% url 'anime_log:search_result' %}"
+                role="search"
+            >
+                <svg
+                    class="search-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                    focusable="false"
+                >
+                    <circle cx="10" cy="10" r="7"></circle>
+                    <path d="M15 15 L22 22"></path>
+                </svg>
+
+                <label for="anime-search" class="visually-hidden">
+                    Search anime
+                </label>
+
+                <input
+                    class="search-input"
+                    id="anime-search"
+                    name="q"
+                    type="search"
+                    placeholder="search..."
+                    value="{{ query }}"
+                >
+            </form>
+        </header>
+
+        <section class="results-list" aria-label="Anime search results">
+
+            {% if not has_query %}
+                <p class="search-message">
+                    Please enter an anime title to search. Search is case-insensitive and matches any continuous part of the title (for example, “Titan” matches “Attack on Titan”).
+                </p>
+            {% elif not results %}
+                <p class="search-message no-results" role="status">
+                    No anime found. Please try another keyword.
+                </p>
+            {% else %}
+            {% for anime in results %}
+            <article class="anime-card">
+                {% if anime.poster_url %}
+                    <img
+                        class="poster-image"
+                        src="{{ anime.poster_url }}"
+                        alt="{{ anime.title }} poster"
+                    >
+                {% else %}
+                    <div class="poster-placeholder">Poster</div>
+                {% endif %}
+
+                <div class="anime-info">
+                    <h2 class="anime-title">{{ anime.title }}</h2>
+
+                    <p class="anime-meta">
+                        Season {{ anime.season }}, {{ anime.episode_count }} Episodes
+                    </p>
+
+                    <p class="anime-description">
+                        {{ anime.synopsis }}
+                    </p>
+
+                    <a
+                        class="detail-link"
+                        href="{% url 'anime_log:anime_detail' id=anime.id %}"
+                        aria-label="View details for {{ anime.title }}"
+                    >
+                        detail page &gt;&gt;
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

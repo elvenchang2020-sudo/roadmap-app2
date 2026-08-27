@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in | Anime Viewing Log</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        background: #ffffff;
+        color: #000000;
+        font-family: Inter, Arial, sans-serif;
+      }
+
+      .login {
+        width: min(100% - 32px, 760px);
+      }
+
+      .login__title {
+        margin: 0 0 24px;
+        font-size: 36px;
+        font-weight: 600;
+      }
+
+      .login__form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .login__field {
+        display: grid;
+        grid-template-columns: 224px minmax(0, 440px);
+        align-items: center;
+        gap: 24px;
+      }
+
+      .login__label {
+        text-align: right;
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      .login__input {
+        width: 100%;
+        height: 64px;
+        padding: 10px;
+        border: 1px solid #1d1b20;
+        border-radius: 0;
+        font: inherit;
+        font-size: 24px;
+      }
+
+      .login__input::placeholder {
+        color: #8e8e93;
+        font-style: italic;
+        font-weight: 300;
+      }
+
+      .login__errors {
+        grid-column: 2;
+        margin: 0;
+        color: #b00020;
+      }
+
+      .login__errors ul {
+        margin: 0;
+      }
+
+      .login__actions {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        justify-content: flex-end;
+        margin-top: 8px;
+      }
+
+      .login__link { color: #000000; font-size: 18px; }
+
+      .login__button {
+        width: 160px;
+        height: 64px;
+        border: 0;
+        background: #ffcc00;
+        color: #000000;
+        cursor: pointer;
+        font: inherit;
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      .login__button:hover,
+      .login__button:focus-visible {
+        background: #e6b800;
+      }
+
+      @media (max-width: 700px) {
+        .login__field {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+
+        .login__label {
+          text-align: left;
+        }
+
+        .login__errors {
+          grid-column: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="login">
+      <h1 class="login__title">Log in to your account</h1>
+
+      <form class="login__form" method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="login__errors" role="alert">
+          {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+
+        <div class="login__field">
+          <label class="login__label" for="{{ form.username.id_for_label }}">
+            Account ID:
+          </label>
+          <input
+            class="login__input"
+            type="text"
+            name="{{ form.username.html_name }}"
+            id="{{ form.username.id_for_label }}"
+            value="{{ form.username.value|default_if_none:'' }}"
+            placeholder="enter here..."
+            autocomplete="username"
+            required
+            autofocus
+          />
+          {% if form.username.errors %}
+          <div class="login__errors" role="alert">
+            {{ form.username.errors }}
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="login__field">
+          <label class="login__label" for="{{ form.password.id_for_label }}">
+            Password:
+          </label>
+          <input
+            class="login__input"
+            type="password"
+            name="{{ form.password.html_name }}"
+            id="{{ form.password.id_for_label }}"
+            placeholder="enter here..."
+            autocomplete="current-password"
+            required
+          />
+          {% if form.password.errors %}
+          <div class="login__errors" role="alert">
+            {{ form.password.errors }}
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="login__actions">
+          <a class="login__link" href="{% url 'account:signup' %}">Create an account</a>
+          <button class="login__button" type="submit">Log in</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

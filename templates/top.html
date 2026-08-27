@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<div
+  data-layer="Frame 3"
+  class="Frame3"
+  style="
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    display: inline-flex
+  "
+>
+  <div
+    data-layer="Frame 1"
+    class="Frame1"
+    style="
+      width: 1440px;
+      height: 798px;
+      position: relative;
+      background: var(--Accents-Yellow, #FFCC00);
+      overflow: hidden
+    "
+  >
+    <div
+      data-layer="Frame 2"
+      class="Frame2"
+      style="
+        width: 874px;
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-top: 32px;
+        padding-bottom: 32px;
+        left: 58px;
+        top: 40px;
+        position: absolute;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 32px;
+        display: inline-flex
+      "
+    >
+      <div
+        data-layer="Anime Viewing Log"
+        class="AnimeViewingLog"
+        style="
+          justify-content: center;
+          display: flex;
+          flex-direction: column;
+          color: black;
+          font-size: 144px;
+          font-family: Inter;
+          font-weight: 600;
+          word-wrap: break-word
+        "
+      >Anime<br/>Viewing<br/>Log</div>
+      <div
+        data-layer="Keeping track of what you have watched"
+        class="KeepingTrackOfWhatYouHaveWatched"
+        style="
+          justify-content: center;
+          display: flex;
+          flex-direction: column;
+          color: black;
+          font-size: 40px;
+          font-family: Inter;
+          font-weight: 600;
+          word-wrap: break-word
+        "
+      >Keeping track of what you have watched</div>
+    </div>
+  </div>
+  <div
+    data-layer="footer"
+    class="Footer"
+    style="
+      padding: 32px;
+      justify-content: flex-start;
+      align-items: flex-start;
+      gap: 24px;
+      display: inline-flex
+    "
+  >
+       <button
+  type="button"
+  onclick="location.href='{% url 'account:signup' %}'"
+  data-layer="Button/Login"
+  data-state="Default"
+  class="ButtonLogin"
+  style="
+    width: 160px;
+    height: 64px;
+    padding: 8px;
+    background: var(--Accents-Yellow, #FFCC00);
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    display: flex;
+    border: none;
+    cursor: pointer;
+  "
+  >
+    <div
+    data-layer="Label"
+    class="Label"
+    style="
+      color: black;
+      font-size: 24px;
+      font-family: Inter;
+      font-weight: 600;
+      word-wrap: break-word;
+    "
+    >Sign up</div>
+    </button>
+
+   <button
+  type="button"
+  onclick="location.href='{% url 'account:login' %}'"
+  data-layer="Button/Login"
+  data-state="Default"
+  class="ButtonLogin"
+  style="
+    width: 160px;
+    height: 64px;
+    padding: 8px;
+    background: var(--Accents-Yellow, #FFCC00);
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    display: flex;
+    border: none;
+    cursor: pointer;
+  "
+  >
+    <div
+    data-layer="Label"
+    class="Label"
+    style="
+      color: black;
+      font-size: 24px;
+      font-family: Inter;
+      font-weight: 600;
+      word-wrap: break-word;
+    "
+    >Log in</div>
+    </button>
+  </div>
+</div>
