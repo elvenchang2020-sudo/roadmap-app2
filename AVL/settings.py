@@ -11,10 +11,24 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Static files (CSS, JavaScript, Images)
+# https://docs.djangoproject.com/en/6.1/howto/static-files/
+STATIC_URL = 'static/'
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
+
+# Media files (User-uploaded files)
+# https://docs.djangoproject.com/en/6.1/topics/files/
+# 浏览器访问图片时的URL的前缀
+MEDIA_URL = '/media/'
+# 磁盘上存放上传文件的实际物理路径
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
@@ -25,8 +39,8 @@ SECRET_KEY = 'django-insecure-zpa(r%fa8*+j#3)mmojftuj_b36ten2kfpz=hcr_yk2123c(=+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+# 设置允许的主机名，确保只有这些主机名可以访问Django应用
+ALLOWED_HOSTS = ['49.212.146.34', 'animeviewinglog.com', 'www.animeviewinglog.com', 'localhost', '127.0.0.1']
 
 # Application definition
 
@@ -120,13 +134,6 @@ TIME_ZONE = 'Asia/Tokyo'
 USE_I18N = True
 
 USE_TZ = True
-
-
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/6.1/howto/static-files/
-
-STATIC_URL = 'static/'
-
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration

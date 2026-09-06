@@ -31,9 +31,11 @@ class Anime(models.Model):
         verbose_name="Status",
     )
 
-    poster_url = models.URLField(
+    poster = models.ImageField(
+        upload_to="anime_posters/",
         blank=True,
-        verbose_name="Poster URL",
+        null=True,
+        verbose_name="Poster",
     )
 
     def __str__(self):

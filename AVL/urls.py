@@ -17,10 +17,22 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from django.views.generic import TemplateView
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    # 屏蔽对admin的直接访问，只有管理员/特定ip才能访问admin页面。现在会显示404页面
+    # path('admin/', admin.site.urls),
+
+    # 隐藏路径+权限检查
+    # 在普通登入页面输入Superuser的用户名和密码后，再手动输入设置的隐藏路径才会真正进入到admin页面
+    path("secret-portal-9876/", admin.site.urls),
+
+
     path("", TemplateView.as_view(template_name='top.html'), name='top'),
     path('account/', include("account.urls")),
     path('anime_log/', include("anime_log.urls")),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

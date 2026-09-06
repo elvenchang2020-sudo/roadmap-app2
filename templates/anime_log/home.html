@@ -224,44 +224,60 @@
                 <span class="username">{{ request.user.username }}</span>
             </h1>
 
-            <form
-                class="search-box"
-                method="get"
-                action="{% url 'anime_log:search_result' %}"
-                role="search"
-            >
-                <svg
-                    class="search-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                    focusable="false"
+            <!-- 将搜索框和 Popular 组合在一起 -->
+            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px;">
+                <form
+                    class="search-box"
+                    method="get"
+                    action="{% url 'anime_log:search_result' %}"
+                    role="search"
                 >
-                    <circle cx="10" cy="10" r="7"></circle>
-                    <path d="M15 15 L22 22"></path>
-                </svg>
+                    <svg
+                        class="search-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <circle cx="10" cy="10" r="7"></circle>
+                        <path d="M15 15 L22 22"></path>
+                    </svg>
 
-                <label for="anime-search" class="visually-hidden">
-                    Search anime
-                </label>
+                    <label for="anime-search" class="visually-hidden">
+                        Search anime
+                    </label>
 
-                <input
-                    class="search-input"
-                    id="anime-search"
-                    name="q"
-                    type="search"
-                    placeholder="search..."
-                    value="{{ query|default:'' }}"
-                >
-            </form>
+                    <input
+                        class="search-input"
+                        id="anime-search"
+                        name="q"
+                        type="search"
+                        placeholder="search..."
+                        value="{{ query|default:'' }}"
+                    >
+                </form>
+
+                <!-- Popular 热门推荐区域（紧贴搜索框下方） -->
+                <div style="color: #8E8E93; font-size: 14px; font-family: Inter, sans-serif; font-style: italic; font-weight: 500; margin-top: 2px;">
+                    Popular: 
+                    {% for anime in popular_anime %}
+                        <a href="{% url 'anime_log:anime_detail' anime.id %}" style="color: #8E8E93; text-decoration: none;">
+                            {{ anime.title }}
+                        </a>{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        <span>None</span>
+                    {% endfor %}
+                </div>
+            </div>
 
             <form method="post" action="{% url 'account:logout' %}">
                 {% csrf_token %}
                 <button class="button logout-button" type="submit">Log out</button>
             </form>
         </header>
+
 
         {% if messages %}
             {% for message in messages %}<p class="notification" role="status">{{ message }}</p>{% endfor %}

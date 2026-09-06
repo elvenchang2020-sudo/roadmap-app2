@@ -307,11 +307,12 @@
             {% else %}
             {% for anime in results %}
             <article class="anime-card">
-                {% if anime.poster_url %}
+                {% if anime.poster %}
                     <img
                         class="poster-image"
-                        src="{{ anime.poster_url }}"
+                        src="{{ anime.poster.url }}"
                         alt="{{ anime.title }} poster"
+                        loading="lazy"
                     >
                 {% else %}
                     <div class="poster-placeholder">Poster</div>

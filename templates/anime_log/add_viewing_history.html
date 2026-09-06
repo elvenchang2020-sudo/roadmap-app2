@@ -60,8 +60,8 @@
             <section aria-label="Anime information">
                 <h2 class="anime-title">{{ anime.title }}</h2>
                 <p class="season">Season {{ anime.season }}</p>
-                {% if anime.poster_url %}
-                    <img class="poster" src="{{ anime.poster_url }}" alt="{{ anime.title }} poster">
+                {% if anime.poster %}
+                    <img class="poster" src="{{ anime.poster.url }}" alt="{{ anime.title }} poster">
                 {% else %}
                     <div class="poster poster-placeholder" role="img" aria-label="Poster unavailable">Poster</div>
                 {% endif %}

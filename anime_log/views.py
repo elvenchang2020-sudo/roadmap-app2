@@ -1,4 +1,4 @@
-from datetime import datetime, time
+from datetime import datetime, time, timedelta
 
 from django import forms
 from django.contrib import messages
@@ -190,3 +190,20 @@ class AddViewingHistoryView(LoginRequiredMixin, View):
             "form": form,
             "today": today,
         })
+
+    def get_popular(request):
+        # 计算过去7天的时间跨度
+        seven_days_ago = timezone.now() - timedelta(days=7)
+
+        popular_animes = (
+            Anime.objects.filter(useranimelog__created_at__gte=seven_days_ago)
+            .annotate(add_count=Count('useranimelog'))
+            .order_by('-add_count')[:3]
+        )
+
+        if not popular_animes.exists():
+            popular_animes = Anime.objects.annotate(
+                add_count=Count('useranimelog')).order_by('-add_count')[:3]
+
+        context = {"popular_animes": popular_animes}
+        return render(request, "anime_log/home.html", context)
